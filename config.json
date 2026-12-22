@@ -1,6 +1,12 @@
 {
-  "backend": "https://cde047cc173e070978.gradio.live",
+  "backend": "https://55101cc29268167898.gradio.live",
   "model": "Tavi 1.7.1",
   "company": "Nousiq",
-  "note": "Update backend after every Tavi server relaunch. The website reads this file."
+  "note": "Fallback only. Gateway auto-discovers via fixed tunnel nousiq-tavi.loca.lt first."
 }
+
+
+
+
+
+
