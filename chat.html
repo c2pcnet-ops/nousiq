@@ -17,10 +17,10 @@ main{flex:1;min-width:0;display:flex;flex-direction:column}.msgs{flex:1;overflow
 <form id="composer"><button type="button" id="uploadbtn" aria-label="Upload image or file" title="Upload image or file">＋</button><input type="file" id="fileinp" accept="image/*,.pdf,.docx,.txt,.md,.csv,.json" hidden><textarea id="inp" rows="1" placeholder="Message Tavi…"></textarea><button id="sendbtn" type="submit" aria-label="Send">↑</button></form>
 <p id="status">Direct connection to the Tavi server. Image requests are detected automatically.</p></main>
 <script>
-let BACKEND='https://e4cfdf007dfc520f5b.gradio.live';
+let BACKEND='https://cde047cc173e070978.gradio.live';
 const msgs=document.getElementById('msgs'),inp=document.getElementById('inp'),statusEl=document.getElementById('status'),sendbtn=document.getElementById('sendbtn');
 let transcript=[];let pendingFile=null;
-fetch('config.json?t='+Date.now()).then(r=>r.json()).then(c=>{if(c.backend)BACKEND=c.backend;document.getElementById('backendnote').textContent='Backend: '+BACKEND.replace('https://','')}).catch(()=>{});
+fetch('config.json?t='+Date.now()).then(r=>r.json()).then(c=>{if(c.backend)BACKEND=c.backend;document.getElementById('backendnote').textContent='Connected to Tavi'}).catch(()=>{});
 function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function md(s){return esc(s).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,'<code>$1</code>')}
 function cleanThink(t){return String(t||'').split(String.fromCharCode(10)).filter(l=>!/(sdxl|qwen|gpt-oss|gpu|seed|model:|\/tmp\/|wan2|whisper|storage|coder_model)/i.test(l)).join(String.fromCharCode(10))}function scrollDown(){msgs.scrollTop=msgs.scrollHeight}
