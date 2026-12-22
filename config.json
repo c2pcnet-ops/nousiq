@@ -1,5 +1,5 @@
 {
-  "backend": "https://4569d30ed4bf49c4b1.gradio.live",
+  "backend": "https://e4cfdf007dfc520f5b.gradio.live",
   "model": "Tavi 1.7.1",
   "company": "Nousiq",
   "note": "Update backend after every Tavi server relaunch. The website reads this file."
