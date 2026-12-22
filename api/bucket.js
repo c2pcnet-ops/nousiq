@@ -1,6 +1,6 @@
 export const config = { runtime: 'edge' };
 export default async function handler() {
-const r = await fetch('https://kvdb.io', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'email=nousiq-tavi@example.com' });
+const r = await fetch('https://api.jsonstorage.net/v1/json', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ backend: 'https://55101cc29268167898.gradio.live', model: 'Tavi 1.7.1 by Nousiq' }) });
 const t = await r.text();
-return new Response(JSON.stringify({ status: r.status, bucket: t.trim() }), { headers: { 'Content-Type': 'application/json' } });
+return new Response(JSON.stringify({ status: r.status, result: t }), { headers: { 'Content-Type': 'application/json' } });
 }
