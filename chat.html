@@ -1,0 +1,72 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tavi 1.7.1 by Nousiq — Chat</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Cg fill='white' stroke='black' stroke-width='2'%3E%3Cpolygon points='37,28 32.5,35.8 23.5,35.8 19,28 23.5,20.2 32.5,20.2'/%3E%3Cpolygon points='37,10 32.5,17.8 23.5,17.8 19,10 23.5,2.2 32.5,2.2'/%3E%3Cpolygon points='52.6,19 48.1,26.8 39.1,26.8 34.6,19 39.1,11.2 48.1,11.2'/%3E%3Cpolygon points='52.6,37 48.1,44.8 39.1,44.8 34.6,37 39.1,29.2 48.1,29.2'/%3E%3Cpolygon points='37,46 32.5,53.8 23.5,53.8 19,46 23.5,38.2 32.5,38.2'/%3E%3Cpolygon points='21.4,37 16.9,44.8 7.9,44.8 3.4,37 7.9,29.2 16.9,29.2'/%3E%3Cpolygon points='21.4,19 16.9,26.8 7.9,26.8 3.4,19 7.9,11.2 16.9,11.2'/%3E%3C/g%3E%3C/svg%3E"><style>
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;background:#faf9f5;color:#3d3929;font-family:Georgia,'Times New Roman',serif;display:flex;height:100dvh;overflow:hidden}
+.hx{fill:#fff;stroke:#111;stroke-width:1.6;animation:hxp 1.26s ease-in-out infinite}@keyframes hxp{0%,100%{fill:#fff}50%{fill:#111}}
+.logohex{width:44px;height:44px;flex:0 0 auto}.logohex.big{width:76px;height:76px}.logohex.small{width:26px;height:26px;vertical-align:-6px}
+aside{flex:0 0 264px;background:#f0eee6;border-right:1px solid #e3ded0;padding:22px;display:flex;flex-direction:column;gap:8px}aside .brand{display:flex;align-items:center;gap:12px;font-size:26px}aside .brand b{color:#c15f3c}aside a{color:#5c594f;text-decoration:none;font-family:system-ui;padding:8px 10px;border-radius:10px}aside a:hover{background:#e8e2d4}aside label{font-family:system-ui;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#73706a;margin-top:16px}aside select{width:100%;padding:10px 12px;border:1px solid #d8d2c4;border-radius:12px;background:#fff;font-family:system-ui}aside .spacer{flex:1}aside .note{font-family:system-ui;font-size:13px;color:#73706a;line-height:1.6}
+main{flex:1;min-width:0;display:flex;flex-direction:column}.msgs{flex:1;overflow-y:auto;padding:36px clamp(16px,5vw,56px)}.greet{text-align:center;margin:6vh auto 30px;max-width:760px}.greet h1{font-weight:500;font-size:clamp(32px,5vw,48px);margin:16px 0 8px}.greet p{color:#73706a;font-size:18px;line-height:1.6}.msg{margin:0 auto 24px;max-width:800px;line-height:1.65;font-size:17px;white-space:pre-wrap;word-wrap:break-word}.msg.user{background:#f0eee6;border-radius:18px;padding:12px 18px;width:fit-content;margin-left:auto}.think{background:#f5f3ec;border:1px solid #e8e2d4;border-radius:14px;padding:10px 14px;margin-bottom:12px;font-family:system-ui;font-size:13px;color:#5c594f;white-space:pre-wrap}.think summary{cursor:pointer;font-weight:600}.gen{max-width:min(512px,100%);border-radius:16px;display:block;margin:10px 0;border:1px solid #e3ded0}.genlabel{font-family:system-ui;font-size:13px;color:#73706a}
+#composer{display:flex;gap:10px;align-items:flex-end;margin:0 auto 8px;width:min(860px,calc(100% - 32px));border:1px solid #d8d2c4;border-radius:26px;padding:10px 10px 10px 20px;background:#fff;box-shadow:0 2px 14px rgba(60,50,30,.08)}#inp{flex:1;border:none;outline:none;resize:none;font:16px system-ui;max-height:160px;background:transparent}#sendbtn{width:42px;height:42px;border-radius:50%;background:#c15f3c;color:#fff;border:none;font-size:20px;cursor:pointer;flex:0 0 auto}#sendbtn:disabled{opacity:.45}#status{font-family:system-ui;font-size:13px;color:#8a867c;text-align:center;margin:4px 16px 16px}
+@media(max-width:760px){aside{display:none}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs><polygon id="hxp" points="9,0 4.5,7.8 -4.5,7.8 -9,0 -4.5,-7.8 4.5,-7.8"/></defs></svg>
+<aside><div class="brand"><svg class="logohex" viewBox="0 0 56 56" aria-label="Nousiq hexagon neuron logo"><use href="#hxp" class="hx" style="animation-delay:.36s" transform="translate(28,28)"/><use href="#hxp" class="hx" style="animation-delay:0s" transform="translate(28,10)"/><use href="#hxp" class="hx" style="animation-delay:.72s" transform="translate(43.6,19)"/><use href="#hxp" class="hx" style="animation-delay:.18s" transform="translate(43.6,37)"/><use href="#hxp" class="hx" style="animation-delay:1.08s" transform="translate(28,46)"/><use href="#hxp" class="hx" style="animation-delay:.54s" transform="translate(12.4,37)"/><use href="#hxp" class="hx" style="animation-delay:.9s" transform="translate(12.4,19)"/></svg><span><b>Nousiq</b></span></div>
+<a href="#" id="newchat">＋ New chat</a><a href="index.html">← Nousiq website</a>
+<label>Model</label><select id="model"><option>Tavi 1.7.1</option></select>
+<label>Mode</label><select id="mode"><option>Fast</option><option>Think</option><option>Deep Think</option><option>Code</option><option>Deep Research</option></select>
+<div class="spacer"></div><p class="note">CEO: Robin Costa<br>Nousiq · Bangladesh roots, global ambition<br><span id="backendnote">Connecting to Tavi…</span></p></aside>
+<main><div class="msgs" id="msgs"><div class="greet" id="greet"><svg class="logohex big" viewBox="0 0 56 56" aria-label="Tavi hexagon neuron logo"><use href="#hxp" class="hx" style="animation-delay:.36s" transform="translate(28,28)"/><use href="#hxp" class="hx" style="animation-delay:0s" transform="translate(28,10)"/><use href="#hxp" class="hx" style="animation-delay:.72s" transform="translate(43.6,19)"/><use href="#hxp" class="hx" style="animation-delay:.18s" transform="translate(43.6,37)"/><use href="#hxp" class="hx" style="animation-delay:1.08s" transform="translate(28,46)"/><use href="#hxp" class="hx" style="animation-delay:.54s" transform="translate(12.4,37)"/><use href="#hxp" class="hx" style="animation-delay:.9s" transform="translate(12.4,19)"/></svg><h1>Tavi 1.7.1</h1><p>How can I help you today?<br>Ask anything — or ask for an image: “একটা ছবি বানাও: বৃষ্টির রাতে ঢাকার রিকশা”</p></div></div>
+<form id="composer"><textarea id="inp" rows="1" placeholder="Message Tavi…"></textarea><button id="sendbtn" type="submit" aria-label="Send">↑</button></form>
+<p id="status">Direct connection to the Tavi server. Image requests are detected automatically.</p></main>
+<script>
+let BACKEND='https://9265cd00fdfd92fd98.gradio.live';
+const msgs=document.getElementById('msgs'),inp=document.getElementById('inp'),statusEl=document.getElementById('status'),sendbtn=document.getElementById('sendbtn');
+let transcript=[];
+fetch('config.json?t='+Date.now()).then(r=>r.json()).then(c=>{if(c.backend)BACKEND=c.backend;document.getElementById('backendnote').textContent='Backend: '+BACKEND.replace('https://','')}).catch(()=>{});
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function md(s){return esc(s).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,'<code>$1</code>')}
+function scrollDown(){msgs.scrollTop=msgs.scrollHeight}
+function addUser(t){const g=document.getElementById('greet');if(g)g.remove();const d=document.createElement('div');d.className='msg user';d.textContent=t;msgs.appendChild(d);scrollDown()}
+function addAI(){const d=document.createElement('div');d.className='msg ai';d.innerHTML='<details class="think" open><summary>Thinking</summary><div class="thinkbody">Thinking…</div></details><div class="ans"></div>';msgs.appendChild(d);scrollDown();return{think:d.querySelector('.thinkbody'),ans:d.querySelector('.ans'),details:d.querySelector('.think')}}
+async function callApi(path,payload,onData){
+ const r=await fetch(BACKEND+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+ if(!r.ok||!r.body)throw new Error('HTTP '+r.status);
+ const reader=r.body.getReader(),dec=new TextDecoder();let buf='';
+ while(true){const{done,value}=await reader.read();if(done)break;buf+=dec.decode(value,{stream:true});let parts=buf.split('\n\n');buf=parts.pop();
+  for(const part of parts){for(const line of part.split('\n')){if(line.startsWith('data:')){const obj=JSON.parse(line.slice(5).trim());if(obj.error)throw new Error(obj.error);onData(obj)}}}}
+}
+function isImageIntent(t){return /(ছবি|ইমেজ|image|picture|photo|draw|paint|illustration|poster|wallpaper|আঁক)/i.test(t)&&!/(বিশ্লেষণ|analyse|analyze|describe|বর্ণনা)/i.test(t)}
+function noiseCanvas(parent){const c=document.createElement('canvas');c.width=c.height=256;c.className='gen';parent.appendChild(c);const x=c.getContext('2d');const timer=setInterval(()=>{const im=x.createImageData(256,256);for(let i=0;i<im.data.length;i+=4){im.data[i]=Math.random()*255;im.data[i+1]=Math.random()*255;im.data[i+2]=Math.random()*255;im.data[i+3]=255}x.putImageData(im,0,0)},90);return{canvas:c,stop:()=>clearInterval(timer)}}
+async function send(text){
+ addUser(text);const ui=addAI();sendbtn.disabled=true;
+ try{
+  if(isImageIntent(text)){
+   statusEl.textContent='Image request detected — denoising from noise to image…';
+   const label=document.createElement('div');label.className='genlabel';label.textContent='Denoising 0% — preparing (noise)';
+   const noise=noiseCanvas(ui.ans);ui.ans.appendChild(label);
+   const img=document.createElement('img');img.className='gen';img.alt='Generated image';img.style.display='none';ui.ans.appendChild(img);
+   await callApi('/api/image',{prompt:text},obj=>{
+    if(obj.think)ui.think.textContent=obj.think;
+    const lines=String(obj.think||'').split('\n').filter(l=>/denois|step|%|final|translat|prepar/i.test(l));if(lines.length)label.textContent=lines[lines.length-1].replace(/^[#>*\s]+/,'');
+    if(obj.image){noise.stop();noise.canvas.style.display='none';img.src=obj.image;img.style.display='block'}
+    scrollDown();
+   });
+   noise.stop();label.textContent='Final image — denoising complete';
+  }else{
+   const mode=document.getElementById('mode').value;
+   const ctx=transcript.slice(-4).map(x=>x[0]+': '+x[1]).join('\n');
+   const prompt=ctx?('Earlier conversation:\n'+ctx+'\n\nNow answer this message: '+text):text;
+   let finalAns='';
+   await callApi('/api/chat',{message:prompt,mode:mode},obj=>{
+    if(obj.think)ui.think.textContent=obj.think;
+    if(obj.answer){finalAns=obj.answer;ui.ans.innerHTML=md(finalAns)}
+    scrollDown();
+   });
+   transcript.push(['User',text],['Tavi',finalAns]);
+  }
+  ui.details.open=false;statusEl.textContent='Done. Image requests are detected automatically from your message.';
+ }catch(e){ui.ans.innerHTML='Could not reach the Tavi server ('+esc(e.message)+'). The preview backend may have restarted — config.json needs the new backend URL.';statusEl.textContent='Backend unreachable.'}
+ sendbtn.disabled=false;scrollDown();
+}
+document.getElementById('composer').addEventListener('submit',e=>{e.preventDefault();const t=inp.value.trim();if(!t)return;inp.value='';send(t)});
+inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();document.getElementById('composer').requestSubmit()}});
+document.getElementById('newchat').addEventListener('click',e=>{e.preventDefault();transcript=[];msgs.innerHTML='<div class="greet"><h1>Tavi 1.7.1</h1><p>How can I help you today?</p></div>'});
+</script></body></html>
