@@ -17,10 +17,10 @@ main{flex:1;min-width:0;display:flex;flex-direction:column}.msgs{flex:1;overflow
 <div class="modepills" id="modepills" aria-label="Mode"><button type="button" data-mode="Fast" class="active">Fast</button><button type="button" data-mode="Think">Thinking</button><button type="button" data-mode="Deep Think">Deep Thinking</button><button type="button" data-mode="Deep Research">Deep Research</button><button type="button" data-mode="Code">Code</button></div><form id="composer"><button type="button" id="uploadbtn" aria-label="Add attachment" title="Add camera, photos, videos or files">＋</button><div id="plusmenu" role="menu"><button type="button" data-pick="camera"><span>📷</span>Camera</button><button type="button" data-pick="photos"><span>🖼️</span>Photos</button><button type="button" data-pick="videos"><span>🎬</span>Videos</button><button type="button" data-pick="files"><span>📁</span>Files</button></div><input type="file" id="fileinp" accept="image/*,.pdf,.docx,.txt,.md,.csv,.json" hidden><textarea id="inp" rows="1" placeholder="Message Tavi…"></textarea><button id="sendbtn" type="submit" aria-label="Send">↑</button></form>
 <p id="status">Direct connection to the Tavi server. Image requests are detected automatically.</p></main>
 <script>
-let BACKEND='https://cde047cc173e070978.gradio.live';
+let BACKEND='https://nousiq.vercel.app';
 const msgs=document.getElementById('msgs'),inp=document.getElementById('inp'),statusEl=document.getElementById('status'),sendbtn=document.getElementById('sendbtn');
 let transcript=[];let pendingFile=null;
-fetch('config.json?t='+Date.now()).then(r=>r.json()).then(c=>{if(c.backend)BACKEND=c.backend;document.getElementById('backendnote').textContent='Connected to Tavi'}).catch(()=>{});
+fetch('config.json?t='+Date.now()).then(r=>r.json()).then(c=>{/* stable gateway: backend discovery happens server-side */document.getElementById('backendnote').textContent='Connected to Tavi'}).catch(()=>{});
 function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function md(s){return esc(s).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,'<code>$1</code>')}
 function cleanThink(t){return String(t||'').split(String.fromCharCode(10)).filter(l=>!/(sdxl|qwen|gpt-oss|gpu|seed|model:|\/tmp\/|wan2|whisper|storage|coder_model)/i.test(l)).join(String.fromCharCode(10))}function scrollDown(){msgs.scrollTop=msgs.scrollHeight}
