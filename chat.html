@@ -929,3 +929,6 @@ function rebuild(){
 rebuild();setInterval(rebuild,500);
 })();
 </script>
+
+<style>#filechip{display:none!important}</style>
+<script>setInterval(function(){var pf=null;try{pf=pendingFile}catch(e){}var btn=document.getElementById('sendbtn');if(!pf&&btn&&!btn.disabled){window.__pendingFile2=null;var c=document.getElementById('filechip2');if(c)c.style.display='none';}},600);</script>
