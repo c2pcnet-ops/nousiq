@@ -696,3 +696,15 @@ fix();setInterval(fix,600);
 <script>setInterval(function(){document.querySelectorAll('video.nousiqvid').forEach(function(v){if(!/transparent\.webm/.test(v.src)){v.src='nousiq-letters-transparent.webm';v.load();var p=v.play();if(p&&p.catch)p.catch(function(){});}});},500);</script>
 
 <style>#composer button,#attachbtn,#sendbtn,.voicebtns button{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;outline:none!important;width:38px;height:38px;padding:6px;color:#3d3929;cursor:pointer;display:flex;align-items:center;justify-content:center}#composer button:hover{background:transparent!important;color:#c15f3c}#sendbtn{color:#c15f3c!important}#composer button svg{width:24px;height:24px;display:block}#attachbtn{font-size:26px;font-weight:300;line-height:1}</style>
+
+<script>
+(function(){
+var ICONS={
+attachbtn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+micbtn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+ttsbtn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>',
+sendbtn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>'};
+function plain(){Object.keys(ICONS).forEach(function(id){var b=document.getElementById(id);if(b&&b.dataset.plain!==id){b.innerHTML=ICONS[id];b.dataset.plain=id;}});}
+plain();setInterval(plain,600);
+})();
+</script>
