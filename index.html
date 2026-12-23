@@ -130,3 +130,20 @@ try{
 </script>
 
 <style>.nousiqlogo{width:150px!important;height:auto!important}.nousiqlogo.big{width:300px!important}.nousiqlogo .nl-line{stroke-width:3.4;stroke-dasharray:12 3}.nousiqlogo .nl-node{r:3.1}@media(max-width:760px){.nousiqlogo{width:118px!important}.nousiqlogo.big{width:230px!important}}</style>
+
+<style>.prevlogo{width:44px;height:44px;flex:0 0 auto}.prevlogo.big{width:76px;height:76px}.prevlogo.small{width:26px;height:26px}.prevlogo polygon{fill:#fff;stroke:#111;stroke-width:1.6;animation:hxp 1.26s ease-in-out infinite}</style>
+<script>
+(function(){
+var POLYS=['37,28 32.5,35.8 23.5,35.8 19,28 23.5,20.2 32.5,20.2','37,10 32.5,17.8 23.5,17.8 19,10 23.5,2.2 32.5,2.2','52.6,19 48.1,26.8 39.1,26.8 34.6,19 39.1,11.2 48.1,11.2','52.6,37 48.1,44.8 39.1,44.8 34.6,37 39.1,29.2 48.1,29.2','37,46 32.5,53.8 23.5,53.8 19,46 23.5,38.2 32.5,38.2','21.4,37 16.9,44.8 7.9,44.8 3.4,37 7.9,29.2 16.9,29.2','21.4,19 16.9,26.8 7.9,26.8 3.4,19 7.9,11.2 16.9,11.2'];
+function prevSvg(cls){return '<svg class="'+cls+'" viewBox="0 0 56 56" aria-label="Nousiq hexagon neuron logo">'+POLYS.map(function(p,i){return '<polygon points="'+p+'" style="animation-delay:'+(i*0.18)+'s"/>'}).join('')+'</svg>';}
+function restore(){
+ document.querySelectorAll('svg.nousiqlogo').forEach(function(svg){
+  var cls='prevlogo'+(svg.classList.contains('big')?' big':'')+(svg.classList.contains('small')?' small':'');
+  var w=document.createElement('span');w.innerHTML=prevSvg(cls);svg.parentNode.replaceChild(w.firstChild,svg);
+ });
+ document.querySelectorAll('.brand *, .mobilebar *, header *').forEach(function(el){if(el.style&&el.style.display==='none'&&/Nousiq/.test(el.textContent))el.style.display='';});
+}
+restore();setInterval(restore,300);
+try{var link=document.querySelector('link[rel~="icon"]');if(link){link.href='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56">'+POLYS.map(function(p){return '<polygon points="'+p+'" fill="#fff" stroke="#111" stroke-width="1.6"/>'}).join('')+'</svg>');}}catch(e){}
+})();
+</script>
