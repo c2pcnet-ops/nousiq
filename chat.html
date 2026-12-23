@@ -77,3 +77,105 @@ document.querySelectorAll('#modepills button').forEach(b=>b.addEventListener('cl
 <style>body:has(#sendbtn:disabled)::after{content:'';position:fixed;left:18px;bottom:104px;width:24px;height:24px;z-index:60;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Cg fill='white' stroke='%23111' stroke-width='2'%3E%3Cpolygon points='28,4 49,16 49,40 28,52 7,40 7,16'/%3E%3Ccircle cx='28' cy='28' r='6' fill='%23c15f3c'/%3E%3Ccircle cx='28' cy='10' r='3'/%3E%3Ccircle cx='44' cy='37' r='3'/%3E%3Ccircle cx='12' cy='37' r='3'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;animation:hxp 1.26s ease-in-out infinite}</style>
 
 <style>body:has(#sendbtn:disabled)::after{bottom:172px}</style>
+
+<style>
+.worksteps{font-size:12.5px;line-height:1.55;color:#6b675a;border-left:2px solid #e3ded0;margin:2px 0 10px;padding:2px 0 2px 10px}
+.worksteps div{display:flex;gap:7px;align-items:baseline}
+.worksteps .ic{width:14px;text-align:center;flex:0 0 auto}
+.worksteps .done .ic{color:#4c7a3f}
+.worksteps .active{color:#3d3929}
+.worksteps .active .ic{display:inline-block;animation:hxp 1.26s ease-in-out infinite;color:#c15f3c}
+.worksteps .todo{opacity:.55}
+.filecard{display:flex;align-items:center;gap:12px;border:1px solid #e3ded0;background:#f5f3ec;border-radius:12px;padding:12px 14px;margin:10px 0;max-width:520px}
+.filecard .fic{font-size:22px;line-height:1}
+.filecard .fmeta{flex:1;min-width:0}
+.filecard .fname{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.filecard .fsub{font-size:12px;color:#6b675a;margin-top:2px}
+.filecard a.dl{background:#c15f3c;color:#fff;text-decoration:none;font-size:13px;font-weight:600;padding:8px 14px;border-radius:9px;flex:0 0 auto}
+.filecard a.dl:hover{background:#a94f30}
+.filecard .prep{font-size:13px;color:#6b675a;flex:0 0 auto}
+</style>
+<script>
+(function(){
+  var EXT={python:'py',py:'py',javascript:'js',js:'js',typescript:'ts',ts:'ts',html:'html',css:'css',json:'json',bash:'sh',sh:'sh',shell:'sh',java:'java',c:'c',cpp:'cpp','c++':'cpp',go:'go',rust:'rs',php:'php',sql:'sql',yaml:'yaml',yml:'yml',xml:'xml',markdown:'md',md:'md',text:'txt',txt:'txt'};
+  var blobUrls={};
+  function esc2(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+  function textHtml(t){
+    return esc2(t).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>')
+      .replace(/^#{1,3} (.+)$/gm,'<b>$1</b>')
+      .replace(/\x60([^\x60\n]+)\x60/g,'$1')
+      .replace(/\n/g,'<br>');
+  }
+  function fileCard(lang,code,idx,complete){
+    lang=(lang||'text').toLowerCase();
+    var ext=EXT[lang]||'txt';
+    var name=null;
+    var m=code.match(/(?:file(?:name)?\s*[:=]\s*)([\w][\w.-]*\.[a-z0-9]+)/i)||code.match(/^[#\/\*\-\s]*([\w][\w.-]*\.(?:py|js|ts|html|css|json|sh|java|c|cpp|go|rs|php|sql|md|txt))\b/im);
+    if(m)name=m[1];
+    if(!name)name='code-'+(idx+1)+'.'+ext;
+    var lines=code.replace(/\n$/,'').split('\n').length;
+    var kb=(new Blob([code]).size/1024);
+    var size=kb<1?Math.max(1,Math.round(kb*1024))+' B':kb.toFixed(1)+' KB';
+    var sub=esc2(lang)+' \u00b7 '+lines+' lines \u00b7 '+size;
+    if(!complete){
+      return '<div class="filecard"><div class="fic">\uD83D\uDCC4</div><div class="fmeta"><div class="fname">'+esc2(name)+'</div><div class="fsub">'+sub+'</div></div><span class="prep">Preparing file\u2026</span></div>';
+    }
+    var key=name+'-'+idx;
+    if(blobUrls[key])URL.revokeObjectURL(blobUrls[key]);
+    var url=URL.createObjectURL(new Blob([code],{type:'text/plain;charset=utf-8'}));
+    blobUrls[key]=url;
+    return '<div class="filecard"><div class="fic">\uD83D\uDCC4</div><div class="fmeta"><div class="fname">'+esc2(name)+'</div><div class="fsub">'+sub+'</div></div><a class="dl" href="'+url+'" download="'+esc2(name)+'">\u2B07 Download</a></div>';
+  }
+  var origMd=window.md;
+  window.md=function(s){
+    s=String(s||'');
+    var re=/\x60\x60\x60([a-zA-Z0-9_+-]*)\n?([\s\S]*?)(\x60\x60\x60|$)/g;
+    var out='',last=0,m,idx=0,found=false;
+    while((m=re.exec(s))!==null){
+      found=true;
+      out+=textHtml(s.slice(last,m.index));
+      out+=fileCard(m[1],m[2],idx++,m[3]==='\x60\x60\x60');
+      last=m.index+m[0].length;
+      if(m[3]!=='\x60\x60\x60')break;
+    }
+    if(!found)return textHtml(s);
+    out+=textHtml(s.slice(last));
+    return out;
+  };
+  var origAddAI=window.addAI;
+  window.addAI=function(){
+    var ui=origAddAI();
+    try{
+      var box=document.createElement('div');
+      box.className='worksteps';
+      var host=(ui.details&&ui.details.parentNode)||(ui.ans&&ui.ans.parentNode);
+      if(host)host.insertBefore(box,host.firstChild);
+      var t0=Date.now(),sig='';
+      var timer=setInterval(function(){
+        var btn=document.getElementById('sendbtn');
+        var busy=!!(btn&&btn.disabled);
+        var ansTxt=ui.ans?ui.ans.textContent.trim():'';
+        var thinkTxt=ui.think?ui.think.textContent.trim():'';
+        var hasFile=!!(ui.ans&&ui.ans.querySelector('.filecard'));
+        var secs=Math.max(1,Math.round((Date.now()-t0)/1000));
+        var steps=[];
+        steps.push(['done','Received your request']);
+        if(busy&&!ansTxt)steps.push(['active','Thinking'+(thinkTxt?' \u2014 working through it':'')]);
+        else steps.push(['done','Thought it through']);
+        if(hasFile)steps.push([busy?'active':'done',busy?'Preparing downloadable file':'Created downloadable file']);
+        if(busy&&ansTxt)steps.push(['active','Writing reply']);
+        if(!busy)steps.push(['done','Done in '+secs+'s']);
+        else if(!ansTxt)steps.push(['todo','Writing reply']);
+        var html=steps.map(function(st){
+          var ic=st[0]==='done'?'\u2713':(st[0]==='active'?'\u25CE':'\u00b7');
+          return '<div class="'+st[0]+'"><span class="ic">'+ic+'</span><span>'+esc2(st[1])+'</span></div>';
+        }).join('');
+        if(html!==sig){sig=html;box.innerHTML=html;}
+        if(!busy&&ansTxt)clearInterval(timer);
+        if(!busy&&Date.now()-t0>120000)clearInterval(timer);
+      },300);
+    }catch(e){}
+    return ui;
+  };
+})();
+</script>
