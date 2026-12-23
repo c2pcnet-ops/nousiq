@@ -17,7 +17,7 @@ async function healthy(base) {
 }
 async function discover() {
   const fixed = 'https://nousiq-tavi.loca.lt';
-  if (await healthy(fixed)) return fixed;
+  /* fixed tunnel tried after cloudflare discovery */
   try {
     const r = await fetch(DISCOVERY, { signal: AbortSignal.timeout(5000) });
     const lines = (await r.text()).trim().split('\n').filter(Boolean).reverse();
@@ -29,7 +29,7 @@ async function discover() {
     }
   } catch {}
   try {
-    const cfg = await (await fetch(CONFIG, { signal: AbortSignal.timeout(5000) })).json();
+    if (await healthy(fixed)) return fixed; const cfg = await (await fetch(CONFIG, { signal: AbortSignal.timeout(5000) })).json();
     const base = String(cfg.backend || cfg.gradio_url || '').replace(/\/$/, '');
     if (base && await healthy(base)) return base;
   } catch {}
