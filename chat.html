@@ -515,3 +515,6 @@ if(cur&&!msgsEl.querySelector('.msg.user')){currentId=cur.id;localStorage.setIte
 render();
 })();
 </script>
+
+<style>@media(max-width:760px){#histbtn{top:64px}}</style>
+<script>setInterval(function(){try{if(Array.isArray(transcript)&&transcript.length&&transcript[0]&&!Array.isArray(transcript[0])){transcript=transcript.map(function(x){return [x.role==='user'?'User':'Tavi',x.content||'']})}}catch(e){}},700);</script>
