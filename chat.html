@@ -643,3 +643,5 @@ restore();setInterval(restore,300);
 try{var link=document.querySelector('link[rel~="icon"]');if(link){link.href='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56">'+POLYS.map(function(p){return '<polygon points="'+p+'" fill="#fff" stroke="#111" stroke-width="1.6"/>'}).join('')+'</svg>');}}catch(e){}
 })();
 </script>
+
+<script>setInterval(function(){document.querySelectorAll('#composer svg.prevlogo,#composer svg.nousiqlogo,button svg.prevlogo').forEach(function(svg){var s=document.createElement('span');s.textContent='＋';s.style.fontSize='20px';svg.parentNode.replaceChild(s,svg);});document.querySelectorAll('.mobilebar,.brand').forEach(function(el){Array.prototype.slice.call(el.childNodes).forEach(function(n){if(n.nodeType===3&&/^\s*·\s*Tavi/.test(n.textContent))n.textContent='Nousiq '+n.textContent.trim();if(n.nodeType===1&&/^·\s*Tavi/.test(n.textContent.trim()))n.textContent='Nousiq '+n.textContent.trim();});});},300);</script>
