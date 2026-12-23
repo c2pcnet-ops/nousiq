@@ -552,3 +552,56 @@ function fix(){
 fix();setInterval(fix,1000);
 })();
 </script>
+
+<style>.nousiqlogo{height:36px;width:auto;flex:0 0 auto;overflow:visible}.nousiqlogo.big{height:76px}.nousiqlogo.small{height:26px}.nousiqlogo .nl-line{fill:none;stroke:#3d3929;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:6 4;animation:nlflow 2.8s linear infinite}.nousiqlogo .nl-syn{stroke:#c15f3c;stroke-width:1.4;stroke-dasharray:3 4;opacity:.55;animation:nlflow 1.8s linear infinite}.nousiqlogo .nl-node{fill:#c15f3c;stroke:#fffdf8;stroke-width:1.2;animation:nlpulse 1.9s ease-in-out infinite}.nousiqlogo .nl-node.alt{fill:#3d3929}@keyframes nlflow{to{stroke-dashoffset:-40}}@keyframes nlpulse{0%,100%{opacity:.65}50%{opacity:1}}@media(max-width:760px){.nousiqlogo{height:30px}.nousiqlogo.big{height:60px}}</style>
+<script>
+(function(){
+var LETTERS=[[[2,40],[2,8],[24,40],[24,8]],[[13,6],[22,10],[26,19],[26,29],[22,38],[13,42],[4,38],[0,29],[0,19],[4,10],[13,6]],[[2,8],[2,32],[7,40],[19,40],[24,32],[24,8]],[[24,12],[18,7],[8,7],[3,13],[5,21],[21,27],[23,34],[17,41],[6,41],[2,36]],[[5,8],[21,8]],[[13,8],[13,40]],[[5,40],[21,40]],[[13,6],[22,10],[26,19],[26,29],[22,38],[13,42],[4,38],[0,29],[0,19],[4,10],[13,6]],[[17,34],[26,44]]];
+var OFF=[0,36,72,108,144,144,144,180,180];
+function logoSvg(cls,bg){
+ var s='<svg class="'+cls+'" viewBox="0 0 212 50" role="img" aria-label="NOUSIQ neuron logo" xmlns="http://www.w3.org/2000/svg">';
+ if(bg)s+='<rect x="0" y="0" width="212" height="50" rx="10" fill="#faf9f5"/>';
+ for(var i=0;i<5;i++){var x1=26+i*36;s+='<line class="nl-syn" x1="'+x1+'" y1="24" x2="'+(x1+10)+'" y2="24"/>';}
+ LETTERS.forEach(function(pts,li){var o=OFF[li];
+  s+='<polyline class="nl-line" points="'+pts.map(function(p){return (p[0]+o)+','+p[1]}).join(' ')+'"/>';
+ });
+ var n=0;
+ LETTERS.forEach(function(pts,li){var o=OFF[li];pts.forEach(function(p){n++;
+  s+='<circle class="nl-node'+(n%3===0?' alt':'')+'" cx="'+(p[0]+o)+'" cy="'+p[1]+'" r="2.7" style="animation-delay:'+((n%9)*0.18)+'s"/>';
+ });});
+ return s+'</svg>';
+}
+var hexClone=null;
+var first=document.querySelector('aside .brand svg.logohex,header svg.logohex,.brand svg.logohex');
+if(first)hexClone=first.cloneNode(true);
+function apply(){
+ document.querySelectorAll('svg.logohex').forEach(function(svg){
+  if(svg.closest('.hexthink,.stepsui,.msg'))return;
+  if(svg.classList.contains('nousiqlogo'))return;
+  var cls=svg.getAttribute('class')||'logohex';
+  var wrap=document.createElement('span');wrap.innerHTML=logoSvg(cls+' nousiqlogo',false);
+  var neu=wrap.firstChild;
+  var parent=svg.parentNode;
+  parent.replaceChild(neu,svg);
+  Array.prototype.slice.call(parent.childNodes).forEach(function(node){
+   if(node===neu)return;
+   if(node.nodeType===3){
+    if(/Nousiq/.test(node.textContent))node.textContent=node.textContent.replace(/Nousiq\s*/,'');
+   }else if(node.nodeType===1&&node.textContent.trim()==='Nousiq'){node.style.display='none';}
+  });
+ });
+ if(hexClone){
+  document.querySelectorAll('.hexthink svg.nousiqlogo,.stepsui .spin svg.nousiqlogo').forEach(function(svg){
+   var c=hexClone.cloneNode(true);c.setAttribute('class','logohex small');svg.parentNode.replaceChild(c,svg);
+  });
+ }
+}
+apply();setInterval(apply,800);
+try{
+ var link=document.querySelector('link[rel~="icon"]');
+ if(!link){link=document.createElement('link');link.rel='icon';document.head.appendChild(link);}
+ link.type='image/svg+xml';
+ link.href='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(logoSvg('nousiqlogo',true));
+}catch(e){}
+})();
+</script>
