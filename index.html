@@ -169,3 +169,5 @@ apply();setInterval(apply,700);
 
 <style>.nousiqvid{background:transparent!important;border-radius:0!important;box-shadow:none!important}</style>
 <script>setInterval(function(){document.querySelectorAll('video.nousiqvid').forEach(function(v){if(!/transparent\.webm/.test(v.src)){v.src='nousiq-letters-transparent.webm';v.load();var p=v.play();if(p&&p.catch)p.catch(function(){});}});},500);</script>
+
+<script>setInterval(function(){document.querySelectorAll('header .logo').forEach(function(el){Array.prototype.slice.call(el.childNodes).forEach(function(n){if(n.nodeType===3&&/Nousiq|Tavi/.test(n.textContent))n.textContent='Tavi 1.7.1';if(n.nodeType===1&&/^(Nousiq.*|Tavi.*)$/.test(n.textContent.trim())&&n.textContent.length<40&&!/nousiqvid/.test(n.className||''))n.textContent='Tavi 1.7.1';});});},500);</script>
