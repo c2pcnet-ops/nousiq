@@ -179,3 +179,42 @@ document.querySelectorAll('#modepills button').forEach(b=>b.addEventListener('cl
   };
 })();
 </script>
+
+<style>.codeexplain{margin:8px 0;line-height:1.55}.codeexplain b{color:#3d3929}</style>
+<script>
+(function(){
+  function esc3(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+  var prevMd=window.md;
+  window.md=function(s){
+    s=String(s||'');
+    var html=prevMd(s);
+    var m=s.match(/\x60\x60\x60([a-zA-Z0-9_+-]*)\n?([\s\S]*?)(\x60\x60\x60|$)/);
+    if(!m)return html;
+    var lang=(m[1]||'code').toLowerCase();
+    var code=m[2]||'';
+    var before=s.slice(0,m.index).trim();
+    var after=m[3]==='\x60\x60\x60'?s.slice(m.index+m[0].length).trim():'';
+    var names=[];
+    var re=/(?:def|function|class)\s+([A-Za-z_]\w*)/g,nm;
+    while((nm=re.exec(code))!==null&&names.length<4)names.push(nm[1]);
+    var what=names.length?('It defines '+names.map(function(n){return '<b>'+esc3(n)+'</b>'}).join(', ')+'.'):'It contains the '+esc3(lang)+' code you asked for.';
+    var pre='',post='';
+    if(before.length<40){
+      pre='<div class="codeexplain">Here\u2019s what I did: I wrote the '+esc3(lang)+' code for you and saved it as a downloadable file below, instead of pasting it inline. '+what+'</div>';
+    }
+    if(m[3]==='\x60\x60\x60'&&after.length<40){
+      post='<div class="codeexplain">That\u2019s the complete file \u2014 download it from the card above and run it as-is. '+what+' Tell me if you\u2019d like it changed, explained line by line, or extended.</div>';
+    }
+    return pre+html+post;
+  };
+  var prevCallApi=window.callApi;
+  if(prevCallApi){
+    window.callApi=function(path,payload,onData){
+      if(path==='/api/chat'&&payload&&payload.message){
+        payload=Object.assign({},payload,{message:payload.message+'\n\n[Format: if your answer includes code, write it Claude-style: first 1-3 sentences explaining what you did and what the code is about, then the fenced code block, then 1-3 sentences after it explaining how to use/run it and offering changes. Never reply with only a code block.]'});
+      }
+      return prevCallApi(path,payload,onData);
+    };
+  }
+})();
+</script>
