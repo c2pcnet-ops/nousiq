@@ -157,7 +157,7 @@ document.querySelectorAll('#modepills button').forEach(b=>b.addEventListener('cl
         var ansTxt=ui.ans?ui.ans.textContent.trim():'';
         var thinkTxt=ui.think?ui.think.textContent.trim():'';
         var hasFile=!!(ui.ans&&ui.ans.querySelector('.filecard'));
-        var secs=Math.max(1,Math.round((Date.now()-t0)/1000));
+        var secs=window.__freezeSecs?window.__freezeSecs(t0,busy):Math.max(1,Math.round((Date.now()-t0)/1000));
         var steps=[];
         steps.push(['done','Received your request']);
         if(busy&&!ansTxt)steps.push(['active','Thinking'+(thinkTxt?' \u2014 working through it':'')]);
@@ -269,7 +269,7 @@ document.querySelectorAll('#modepills button').forEach(b=>b.addEventListener('cl
         var ansTxt=ui.ans?ui.ans.textContent.trim():'';
         var thinkTxt=ui.think?ui.think.textContent.trim():'';
         var card=ui.ans?ui.ans.querySelector('.filecard'):null;
-        var secs=Math.max(1,Math.round((Date.now()-t0)/1000));
+        var secs=window.__freezeSecs?window.__freezeSecs(t0,busy):Math.max(1,Math.round((Date.now()-t0)/1000));
         var steps=[];
         steps.push(['done','Received your request','You asked:\n'+(prompt||'(message)')+'\n\nMode: '+mode+' \u00b7 Model: Tavi 1.7.1 by Nousiq']);
         if(busy&&!ansTxt)steps.push(['active','Thinking',thinkTxt||'Tavi is thinking through your request\u2026']);
@@ -307,3 +307,5 @@ document.querySelectorAll('#modepills button').forEach(b=>b.addEventListener('cl
   };
 })();
 </script>
+
+<script>window.__freezeSecs=(function(){var m={};return function(t0,busy){var s=Math.max(1,Math.round((Date.now()-t0)/1000));if(busy)return s;if(!m[t0])m[t0]=s;return m[t0];};})();</script>
