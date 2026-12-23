@@ -812,3 +812,46 @@ function fix(){
 fix();setInterval(fix,400);
 })();
 </script>
+
+<style>#busyhex{display:none!important}body::after{content:none!important;display:none!important}</style>
+<script>
+(function(){
+window.isImageIntent=function(t){
+ var s=String(t||'').toLowerCase().trim();
+ if(window.__pendingFile2)return false;
+ if(/\b(what|why|how|when|where|who|which|describe|explain|analyse|analyze|meaning|mean|tell me about|do you see|can you see)\b/.test(s)&&!/\b(draw|generate|create|make|paint|design)\b/.test(s))return false;
+ if(/(this|that|the|attached|uploaded|above) (image|picture|photo)/.test(s)&&!/\b(redraw|edit|recreate|remake)\b/.test(s))return false;
+ if(/(ছবিটা|ছবিতে|এই ছবি|ছবিটি)/.test(s)&&!/(আঁকো|বানাও|তৈরি)/.test(s))return false;
+ if(/^(draw|paint|sketch|illustrate)\b/.test(s))return true;
+ if(/\b(draw|generate|create|make|design|paint|render)\b[^.?!]{0,40}\b(image|picture|photo|poster|wallpaper|illustration|artwork|logo)\b/.test(s))return true;
+ if(/\b(image|picture|photo) of\b/.test(s)&&/^(please )?(an? |the )?(image|picture|photo) of\b/.test(s))return true;
+ if(/(ছবি|ইমেজ).{0,30}(আঁকো|বানাও|তৈরি করো|দাও)/.test(s)||/(আঁকো|বানাও).{0,30}(ছবি|ইমেজ)/.test(s))return true;
+ return false;
+};
+function facts(text){
+ var out=[];var s=String(text||'');
+ var pats=[/my name is ([^.\n]+)/i,/i live in ([^.\n]+)/i,/i am from ([^.\n]+)/i,/my favou?rite ([a-z ]+) is ([^.\n]+)/i,/i like ([^.\n]+)/i,/i work as ([^.\n]+)/i,/আমার নাম ([^।\n]+)/,/আমি ([^।\n]+) থাকি/];
+ pats.forEach(function(p){var m=s.match(p);if(m)out.push(m[0].trim());});
+ return out;
+}
+if(window.callApi&&!window.__memCtx){window.__memCtx=true;var prev=window.callApi;
+ window.callApi=function(path,payload,onData){
+  try{
+   if(path==='/api/chat'&&payload&&!payload.__mem){
+    var msg=String(payload.message||'');
+    var mem=[];try{mem=JSON.parse(localStorage.getItem('nousiq-memory')||'[]')}catch(e){}
+    var f=facts(msg);
+    if(f.length){mem=mem.concat(f).filter(function(v,i,a){return a.indexOf(v)===i}).slice(-50);try{localStorage.setItem('nousiq-memory',JSON.stringify(mem))}catch(e){}}
+    payload.memory=mem;
+    var hist=[];
+    try{var chats=JSON.parse(localStorage.getItem('nousiq-chats-v1')||'[]');var cur=localStorage.getItem('nousiq-current-chat');var c=chats.filter(function(x){return x.id===cur})[0]||chats[0];if(c&&c.transcript)hist=c.transcript.slice(-30);}catch(e){}
+    if(hist.length)payload.history=hist;
+    payload.__mem=true;
+   }
+  }catch(e){}
+  return prev(path,payload,onData);
+ };
+}
+setInterval(function(){var b=document.getElementById('busyhex');if(b)b.remove();},500);
+})();
+</script>
