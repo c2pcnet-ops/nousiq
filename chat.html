@@ -855,3 +855,33 @@ if(window.callApi&&!window.__memCtx){window.__memCtx=true;var prev=window.callAp
 setInterval(function(){var b=document.getElementById('busyhex');if(b)b.remove();},500);
 })();
 </script>
+
+<style>#filechip2 .thumb{width:64px;height:64px;object-fit:cover;border-radius:12px;border:1px solid #e7dfd2;flex:0 0 auto}#filechip2{align-items:center}</style>
+<script>
+(function(){
+var BN=/[\u0980-\u09FF]/;
+async function translatePrompt(text){
+ var r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:'Translate this Bangla image request into one clear English image-generation prompt. Preserve every subject, colour, count, place and action exactly. Output ONLY the English prompt, no explanation, no quotes:\n'+text,mode:'Fast'})});
+ var t=await r.text(),ans='';
+ t.split('\n').forEach(function(line){if(line.indexOf('data:')===0){try{var o=JSON.parse(line.slice(5).trim());if(o.answer)ans=o.answer;}catch(e){}}});
+ ans=ans.trim().replace(/^["']|["']$/g,'');
+ return (ans&&!BN.test(ans))?ans:text;
+}
+if(window.callApi&&!window.__bnImg){window.__bnImg=true;var prev=window.callApi;
+ window.callApi=async function(path,payload,onData){
+  try{
+   if(path==='/api/image'&&payload&&BN.test(payload.prompt||'')){payload=Object.assign({},payload,{prompt:await translatePrompt(payload.prompt)});}
+   else if(path==='/api/chat'&&payload&&payload.mode==='ImageStart'&&BN.test(payload.message||'')){payload=Object.assign({},payload,{message:await translatePrompt(payload.message)});}
+  }catch(e){}
+  return prev(path,payload,onData);
+ };
+}
+setInterval(function(){
+ var pf=window.__pendingFile2,c=document.getElementById('filechip2');
+ if(!pf||!c||c.style.display==='none')return;
+ if(/^data:image\//.test(pf.data||'')&&!c.querySelector('img.thumb')){
+  var img=document.createElement('img');img.className='thumb';img.src=pf.data;img.alt=pf.name;c.insertBefore(img,c.firstChild);
+ }
+},400);
+})();
+</script>
