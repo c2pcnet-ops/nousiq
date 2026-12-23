@@ -24,7 +24,7 @@ async function discover() {
     for (const line of lines) {
       try {
         const msg = String(JSON.parse(line).message || '').trim();
-        if (/^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(msg) && !seen.has(msg)) { seen.add(msg); if (!first) first = msg; if (seen.size > 4) break; if (await healthy(msg)) return msg; }
+        if (/^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(msg) && !seen.has(msg)) { seen.add(msg); if (!first) first = msg; return msg; }
       } catch {}
     }
   } catch {}
