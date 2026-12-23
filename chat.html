@@ -694,3 +694,5 @@ fix();setInterval(fix,600);
 
 <style>.nousiqvid{background:transparent!important;border-radius:0!important;box-shadow:none!important}</style>
 <script>setInterval(function(){document.querySelectorAll('video.nousiqvid').forEach(function(v){if(!/transparent\.webm/.test(v.src)){v.src='nousiq-letters-transparent.webm';v.load();var p=v.play();if(p&&p.catch)p.catch(function(){});}});},500);</script>
+
+<style>#composer button,#attachbtn,#sendbtn,.voicebtns button{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;outline:none!important;width:38px;height:38px;padding:6px;color:#3d3929;cursor:pointer;display:flex;align-items:center;justify-content:center}#composer button:hover{background:transparent!important;color:#c15f3c}#sendbtn{color:#c15f3c!important}#composer button svg{width:24px;height:24px;display:block}#attachbtn{font-size:26px;font-weight:300;line-height:1}</style>
