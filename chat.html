@@ -773,3 +773,42 @@ premium();setInterval(premium,400);
 <style>#plusmenu button{justify-content:flex-start!important;min-height:58px}#plusmenu .pmtext{flex:1 1 auto!important;width:auto!important;text-align:left!important}#plusmenu .pmtext>span{display:block;white-space:normal;line-height:1.25}#plusmenu .pmicon{margin:0!important}</style>
 
 <style>#plusmenu>button{width:100%!important;max-width:none!important;height:auto!important}#plusmenu .pmtext{min-width:190px!important}#plusmenu .pmtext>span:first-child{font-size:15px!important;font-weight:600!important;line-height:1.3!important}#plusmenu .pmdesc{font-size:12px!important;line-height:1.3!important;white-space:nowrap!important}</style>
+
+<style>#composer .hexneuron,#composer video,#composer .logohex{display:none!important}#filechip2{display:none;align-items:center;gap:8px;width:min(860px,calc(100% - 32px));margin:0 auto 6px;background:#f3eee3;border:1px solid #e7dfd2;border-radius:14px;padding:8px 12px;font-size:13px;box-sizing:border-box}#filechip2 button{margin-left:auto;background:none;border:0;font-size:16px;cursor:pointer;color:#8a8378}</style>
+<script>
+(function(){
+var ACCEPT={Camera:'image/*',Photos:'image/*',Videos:'video/*',Files:'*/*'};
+function chip(){var c=document.getElementById('filechip2');if(!c){c=document.createElement('div');c.id='filechip2';var comp=document.getElementById('composer');comp.parentNode.insertBefore(c,comp);}return c;}
+function showChip(name){var c=chip();c.style.display='flex';c.innerHTML='<span></span><span style="color:#8a8378">add text or press send</span><button type="button" aria-label="Remove file">\u00d7</button>';c.firstChild.textContent=name;c.querySelector('button').onclick=function(){window.__pendingFile2=null;c.style.display='none';};}
+function pick(kind){
+ var inp=document.createElement('input');inp.type='file';inp.accept=ACCEPT[kind]||'*/*';
+ if(kind==='Camera')inp.setAttribute('capture','environment');
+ inp.style.display='none';document.body.appendChild(inp);
+ inp.onchange=function(){var f=inp.files&&inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){window.__pendingFile2={name:f.name,data:r.result};showChip(f.name);var t=document.getElementById('inp');if(t)t.focus();};r.readAsDataURL(f);};
+ inp.click();
+}
+if(!window.__uploadFixFetch){window.__uploadFixFetch=true;var of=window.fetch;window.fetch=function(url,opts){
+ try{
+  if(window.__pendingFile2&&opts&&opts.body&&typeof opts.body==='string'&&String(url).indexOf('/api/chat')>-1){
+   var b=JSON.parse(opts.body);
+   if(!b.file_data){b.file_name=window.__pendingFile2.name;b.file_data=window.__pendingFile2.data;opts=Object.assign({},opts,{body:JSON.stringify(b)});window.__pendingFile2=null;var c=document.getElementById('filechip2');if(c)c.style.display='none';}
+  }
+ }catch(e){}
+ return of(url,opts);
+};}
+function fix(){
+ var menu=document.getElementById('plusmenu');
+ if(menu)menu.querySelectorAll('button').forEach(function(el){
+  var label=(el.textContent||'').trim();
+  var kind=Object.keys(ACCEPT).filter(function(k){return label.indexOf(k)===0})[0];
+  if(!kind||el.dataset.upfix)return;el.dataset.upfix='1';
+  el.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();menu.style.display='none';pick(kind);},true);
+ });
+ var comp=document.getElementById('composer');
+ if(comp){var first=comp.querySelector('button');
+  if(first&&first.querySelector('.hexneuron,video,.logohex,img')){first.innerHTML='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';}
+ }
+}
+fix();setInterval(fix,400);
+})();
+</script>
