@@ -534,3 +534,21 @@ document.addEventListener('click',function(ev){
  if(!document.querySelector('.histitem'))document.getElementById('histlist').innerHTML='<div class="histempty">No saved chats yet</div>';
 },true);
 </script>
+
+<style>#modepills{display:none!important}.voicebtns{position:static!important;display:flex;gap:6px;align-items:center;flex:none}.voicebtns button{width:40px;height:40px;flex:none}#composer{align-items:center}@media(max-width:760px){.voicebtns button{width:36px;height:36px}}</style>
+<script>
+(function(){
+function fix(){
+ var pills=document.getElementById('modepills');if(pills)pills.style.display='none';
+ var comp=document.getElementById('composer'),vb=document.querySelector('.voicebtns'),send=document.getElementById('sendbtn');
+ if(comp&&vb&&vb.parentNode!==comp){if(send)comp.insertBefore(vb,send);else comp.appendChild(vb);}
+ var sel=document.getElementById('mode');
+ if(sel){Array.prototype.forEach.call(sel.options,function(o){
+  if(o.value==='Think'){o.value='Thinking';o.text='Thinking';}
+  if(o.value==='Deep Think'){o.value='Deep Thinking';o.text='Deep Thinking';}
+ });
+ if(!sel.dataset.histfix){sel.dataset.histfix='1';sel.addEventListener('change',function(){var st=document.getElementById('status');if(st)st.textContent=sel.value+' · Connected to Tavi';});}}
+}
+fix();setInterval(fix,1000);
+})();
+</script>
