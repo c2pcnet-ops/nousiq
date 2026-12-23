@@ -518,3 +518,19 @@ render();
 
 <style>@media(max-width:760px){#histbtn{top:64px}}</style>
 <script>setInterval(function(){try{if(Array.isArray(transcript)&&transcript.length&&transcript[0]&&!Array.isArray(transcript[0])){transcript=transcript.map(function(x){return [x.role==='user'?'User':'Tavi',x.content||'']})}}catch(e){}},700);</script>
+
+<style>@media(max-width:760px){body.showhist #histbtn{left:292px}.histdel.armed{background:#b3401e;color:#fff;font-size:12px;padding:4px 8px}}</style>
+<script>
+document.addEventListener('click',function(ev){
+ var del=ev.target.closest&&ev.target.closest('.histdel');if(!del)return;
+ ev.preventDefault();ev.stopImmediatePropagation();
+ if(!del.classList.contains('armed')){del.classList.add('armed');del.textContent='Delete?';setTimeout(function(){del.classList.remove('armed');del.textContent='×'},3000);return;}
+ var items=Array.prototype.slice.call(document.querySelectorAll('.histitem'));
+ var idx=items.indexOf(del.closest('.histitem'));
+ try{var list=JSON.parse(localStorage.getItem('nousiq-chats-v1')||'[]');var gone=list[idx];list.splice(idx,1);localStorage.setItem('nousiq-chats-v1',JSON.stringify(list));
+ if(gone&&gone.id===localStorage.getItem('nousiq-current-chat')){localStorage.setItem('nousiq-current-chat','c'+Date.now());document.getElementById('msgs').innerHTML='';try{transcript=[]}catch(e){}}
+ }catch(e){}
+ del.closest('.histitem').remove();
+ if(!document.querySelector('.histitem'))document.getElementById('histlist').innerHTML='<div class="histempty">No saved chats yet</div>';
+},true);
+</script>
