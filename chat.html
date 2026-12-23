@@ -725,3 +725,5 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
 </script>
 
 <script>setInterval(function(){var b=document.querySelector('#composer button');if(b&&b.dataset.plainplus!=='1'){b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';b.dataset.plainplus='1';}},500);</script>
+
+<script>setInterval(function(){document.querySelectorAll('.mobilebar,.brand').forEach(function(el){Array.prototype.slice.call(el.childNodes).forEach(function(n){if(n.nodeType===3&&/Nousiq|Tavi/.test(n.textContent))n.textContent='Tavi 1.7.1';if(n.nodeType===1&&/^(Nousiq.*|Tavi.*)$/.test(n.textContent.trim())&&n.textContent.length<40&&!/nousiqvid/.test(n.className||''))n.textContent='Tavi 1.7.1';});});},500);</script>
